@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#000000">
+ <meta name="description" content="Travel into the threads of a jacket and back to the mountain. An independent audiovisual proof of concept for The North Face.">
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z'/%3E%3Cpath fill='white' d='M14 14h4v4h-4z'/%3E%3C/svg%3E">
+ <title>WITHIN | The North Face | Proof of Concept</title>
+ <link rel="canonical" href="https://justinrestaino.com/within/">
+ <meta property="og:title" content="WITHIN | The North Face">
+ <meta property="og:description" content="Follow a single thread from a climber’s jacket through 18 interactive scenes. An independent proof of concept by Justin Restaino.">
+ <meta property="og:image" content="https://justinrestaino.com/within/camp.webp">
+ <style>
+ /* Paint the title and bar before the engine or offline bundle is ready. */
+ *{box-sizing:border-box}
+ body{margin:0;background:#061421;color:#fff;overflow:hidden}
+ canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+ #arrival{position:fixed;left:50%;top:50%;width:100vw;height:100dvh;transform:translate(-50%,-50%);object-fit:cover;pointer-events:none;transition:opacity .27s ease}
+ body[data-ready] #arrival{opacity:0}
+ #threshold{
+   --gutter:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+   --cap:clamp(11px,1.3dvh,14px);
+   --copy:clamp(14px,1.7dvh,18px);
+   --size:clamp(48px,6.4dvh,66px);
+   position:fixed;inset:0;z-index:2;pointer-events:none;user-select:none;-webkit-user-select:none;
+   color:white;text-align:center;font:400 var(--copy)/1.4 "Helvetica Neue",Arial,sans-serif;
+   -webkit-font-smoothing:antialiased;transition:opacity .38s ease
+ }
+ #threshold::before{content:"";position:absolute;inset:0;background:
+   linear-gradient(180deg,rgba(0,7,16,.64),rgba(0,8,19,.19) 34%,transparent 48%,rgba(0,6,14,.05) 62%,rgba(0,7,15,.76) 83%,#020910 103%),
+   radial-gradient(ellipse 78% 68% at center,transparent 40%,rgba(1,8,16,.35))}
+ #masthead,#approach{position:absolute;left:var(--gutter);right:var(--gutter);display:flex;flex-direction:column;align-items:center}
+ #masthead{top:max(5.6dvh,calc(12px + env(safe-area-inset-top,0px)));text-shadow:0 2px 18px #00152e80}
+ #masthead .tnf{width:clamp(77px,13.4dvh,162px);aspect-ratio:70/32;background:var(--tnf) center/contain no-repeat}
+ #masthead h1{margin:2.8dvh 0 0;padding-left:.19em;font-size:min(13.8vw,9.25dvh,122px);font-weight:700;line-height:1;letter-spacing:.19em}
+ #masthead p{font-size:var(--cap);margin:1.25dvh 0 0;padding-left:.26em;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+ #approach{bottom:max(5.2dvh,calc(12px + env(safe-area-inset-bottom,0px)));gap:clamp(13px,2.4dvh,32px);letter-spacing:.015em}
+ #approach svg{width:1.42em;height:1.42em;flex-shrink:0;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ #approach p,#actions span{display:flex;align-items:center;justify-content:center;gap:.58em;margin:0}
+ #approach #actions{gap:1.34em;color:#fff;text-shadow:0 1px 8px #000}
+ #actions>span:last-child{padding-left:1.34em;border-left:1px solid #ffffff60}
+ #approach .touch{display:none}
+ #approach .listening{color:#d7dfe6;font-size:max(12px,.96em);letter-spacing:.025em}
+ #approach .listening svg{width:1.35em;height:1.35em}
+ #launch{position:relative;display:grid;align-items:center;width:min(82%,clamp(238px,32dvh,354px));height:var(--size)}
+ #begin,#loading{grid-area:1/1}
+ #begin{
+   pointer-events:none;opacity:0;visibility:hidden;cursor:pointer;background:white;color:#060b10;width:100%;height:100%;
+   display:flex;justify-content:center;align-items:center;border:0;padding:0;gap:1.42em;touch-action:manipulation;
+   font:700 max(12px,var(--cap))/1 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;
+   transition:opacity .24s ease .16s,background-color .22s,color .22s
+ }
+ #approach #begin svg{width:1.85em;height:1.6em;transition:transform .32s ease}
+ #begin:focus-visible{outline:2px solid #fff;outline-offset:5px}
+ #begin:active{background-color:#e5e9eb}
+ @media(hover:hover){#begin:hover{background-color:#e42328;color:white}#begin:hover svg{transform:translateX(.28em)}}
+ #loading{pointer-events:none;width:100%;font-size:max(11px,var(--cap));font-weight:500;letter-spacing:.19em;text-transform:uppercase;text-shadow:0 1px 7px #000;transition:opacity .14s ease .07s}
+ #loading span{display:flex;justify-content:space-between;align-items:baseline}
+ #loading b{font-weight:500;letter-spacing:.07em;font-variant-numeric:tabular-nums}
+ #loading i{display:block;height:3px;background:#eff7ff52;box-shadow:0 1px 4px #06122166;margin-top:10px}
+ #loading i::before{content:"";display:block;height:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--loaded,0));transition:transform .14s ease-out}
+ body[data-ready] #loading{opacity:0}
+ body[data-ready] #begin{opacity:1;visibility:visible;pointer-events:auto}
+ #threshold.direct::before,#threshold.direct #masthead,#threshold.direct #actions,#threshold.direct #begin,#threshold.direct .listening{display:none}
+ #threshold.direct #approach{bottom:calc(env(safe-area-inset-bottom,0px) + clamp(56px,12dvh,148px))}
+ #threshold.departing{opacity:0}
+ #threshold.departing #begin{pointer-events:none}
+ body[data-error] #threshold,body[data-intro] #instrument,body:not([data-ready]) #invitation{display:none}
+ body[data-intro] canvas{cursor:default}
+ body:not([data-ready]) #hint.visible{bottom:calc(env(safe-area-inset-bottom,0px) + clamp(56px,12dvh,148px) + 48px)}
+ @media(pointer:coarse){#approach .touch{display:flex}#approach .mouse{display:none}}
+ @media(max-width:520px){
+   #threshold{--copy:clamp(12px,3.47vw,15px);--cap:clamp(10px,2.63vw,12px)}
+   #masthead{top:max(8dvh,calc(14px + env(safe-area-inset-top,0px)))}
+   #masthead .tnf{width:min(26vw,13dvh)}
+   #masthead h1{margin-top:3dvh}
+   #approach #actions{gap:.86em}
+   #actions>span:last-child{padding-left:.86em}
+   #approach #actions span{gap:.42em}
+   #approach{bottom:max(5.6dvh,calc(8px + env(safe-area-inset-bottom,0px)))}
+ }
+ @media(max-width:360px){#actions svg{display:none}}
+ @media(max-height:590px){
+   #threshold{--size:44px;--copy:12px;--cap:10px}
+   #masthead{top:max(env(safe-area-inset-top,0px),3.5dvh)}
+   #masthead .tnf{width:13.5dvh}
+   #masthead h1{margin-top:2dvh}
+   #approach{bottom:max(env(safe-area-inset-bottom,0px),3dvh);gap:1.6dvh}
+ }
+ @media(max-height:460px) and (min-width:530px){
+   #masthead{top:5.8dvh}
+   #masthead .tnf{width:clamp(66px,20dvh,85px)}
+   #masthead h1{font-size:11dvh;margin-top:2.3dvh}
+   #masthead p{margin-top:1.7dvh}
+   #threshold::before{background:linear-gradient(#010a17c9,transparent 47%,#0000 55%,#020913f5 101%)}
+   #approach{gap:2.2dvh;bottom:max(env(safe-area-inset-bottom,0px),4dvh)}
+ }
+ @media(prefers-reduced-motion:reduce){#arrival,#threshold,#threshold #begin,#threshold #begin svg,#loading,#loading i::before{transition:none}}
+ @media(forced-colors:active){
+   #loading i,#begin{outline:1px solid CanvasText}
+   #loading i::before{background:CanvasText}
+   #threshold::before{background:Canvas}
+   #masthead .tnf{background:ActiveText;mask:var(--tnf) center/contain no-repeat}
+ }
+ </style>
+<style id="tnf-signature">
+ :root{--tnf:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MCAzMiI+PHN0eWxlPkBtZWRpYSAoZm9yY2VkLWNvbG9yczphY3RpdmUpe3BhdGh7ZmlsbDpBY3RpdmVUZXh0fX08L3N0eWxlPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTI0Ljk1NiA5Ljg5MmgtMi4wNTJWMS43NWgtMi45NzZWMGg4djEuNzVoLTIuOTcydjguMTQyWm01Ljc1OC00LjQzN3Y0LjQzN2gtMi4wNTVWMGgyLjA1NXYzLjc1aDMuODM1VjBoMi4wNTd2OS44OTJoLTIuMDU3VjUuNDU1aC0zLjgzNVptOC42ODMtMy43MDVoNS4xNjdWMGgtNy4wODJ2OS44OTNoNy4wOFY4LjE0NWgtNS4xNjVWNS41OGg0LjU1NFYzLjgzaC00LjU1NFYxLjc1Wm0tMzMuMyA5LjE1N2gxLjkyMXY5Ljg5Mkg1Ljk2MkwxLjk1IDEzLjc0NmgtLjAzdjcuMDUzSDB2LTkuODkyaDIuMTY0bDMuOTAxIDYuODg3aC4wMzN2LTYuODg3Wm0xMC4yNTIgNC45NDZjMCAyLjc2OS0xLjU2IDMuNDU4LTIuNjcxIDMuNDU4LTEuMTA3IDAtMi42NzItLjY5LTIuNjcyLTMuNDU4IDAtMi43NjggMS41NjUtMy40NTcgMi42NzItMy40NTcgMS4xMTEgMCAyLjY3LjY5IDIuNjcgMy40NTdabTIuMDU3IDBjMC00LjY0Mi0zLjQyNC01LjIwOC00LjcyOC01LjIwOC0xLjMgMC00LjczLjU2Ni00LjczIDUuMjA4IDAgNC42MzkgMy40MyA1LjIwNSA0LjczIDUuMjA1IDEuMzA0IDAgNC43MjgtLjU2NiA0LjcyOC01LjIwNVptMTQuNSA0Ljk0NmgtMi4wNTR2LTguMTQ0aC0yLjk3N3YtMS43NDhoNy45OTl2MS43NDhoLTIuOTY4djguMTQ0Wm01Ljc2NC0uMDAydi00LjQzM2gzLjgzNHY0LjQzM2gyLjA1OXYtOS44OWgtMi4wNTl2My43NDVIMzguNjd2LTMuNzQ2aC0yLjA1NHY5Ljg5MWgyLjA1M1ptLTE0Ljk4LTUuNTM0YzEuMDcgMCAxLjU5LS4zNzQgMS41OS0xLjM1MiAwLS41MjItLjIzNy0xLjI5My0xLjQzOS0xLjI5M2gtMi41NjR2Mi42NDVoMi40MTJabS00LjQyOS00LjM1Nmg0Ljk3N2MyLjYxNiAwIDMuMDk1IDEuOTQzIDMuMDk1IDIuOCAwIDEuMDg3LS41NTIgMi4wMjUtMS41MjMgMi4zNTYuODEuMzU2IDEuMjQ4LjY1OSAxLjI0OCAyLjUwNSAwIDEuNDQ1IDAgMS44MDYuNDM4IDEuOTd2LjI2MWgtMi4yNzdjLS4xMzUtLjQ2NS0uMjE2LS45NzgtLjIxNi0xLjk5NiAwLTEuMzUtLjA4LTEuODcyLTEuNjA2LTEuODcyaC0yLjEydjMuODY4aC0yLjAxNnYtOS44OTJabS02LjA3MyAyMC43OTZoMi4wNTN2LTQuMTU1aDQuMzI3di0xLjc1M2gtNC4zMjd2LTIuMjMyaDQuOTQ1di0xLjc1aC02Ljk5OHY5Ljg5Wm05LjE1OC0zLjc0NWgyLjUwNmwtMS4yMi0zLjkxaC0uMDIzbC0xLjI2MyAzLjkxWm0tMS4yMzUgMy43NDVoLTIuMTY2bDMuNTA4LTkuODloMi4zNzFsMy40NjYgOS44OWgtMi4yMzVsLS42My0yLjAzOWgtMy42MjlsLS42ODUgMi4wNFptMTEuMzE1LTguMzI1YzEuNjk1IDAgMi4wMTQgMS4xMTYgMi4xNzUgMS43MDZoMi4wNTRjLS4xMS0xLjQ1NS0xLjMtMy40OTctNC4yNC0zLjQ5Ny0yLjU0MyAwLTQuNTI3IDEuNzY1LTQuNTI3IDUuMjIyIDAgMy40MiAxLjg3NyA1LjE5MSA0LjQ5NSA1LjE5MSAyLjQ2OSAwIDMuODYyLTEuNSA0LjI3Mi0zLjY0OWgtMi4wNTRjLS4yNDMgMS4yMTItMS4wNCAxLjg2MS0yLjE3NSAxLjg2MS0xLjc0MyAwLTIuNDQ0LTEuNjAxLTIuNDQ0LTMuMzc3IDAtMi43OTYgMS40NTYtMy40NTcgMi40NDQtMy40NTdabTEyLjEzOC4xODZoLTUuMTY3djIuMDc4aDQuNTU0djEuNzVoLTQuNTU0djIuNTY1aDUuMTY2djEuNzQ2aC03LjA4MXYtOS44OWg3LjA4MnYxLjc1Wk00Ni41MyAwYzEyLjYwNSAwIDIyLjgwNCAxMC4yNTQgMjIuODA0IDIyLjkyNHY4Ljc4aC05LjQzOXYtOC41NDJjLS4wODctNy4zNS02LjAzMS0xMy4yNy0xMy4zNjUtMTMuMjdoLS40NTFWMGguNDUxWm0wIDIxLjgxM2gtLjQ1djkuODloNC43MTl2LTUuNmMwLTIuMzcxLTEuOTEtNC4yOS00LjI2OS00LjI5Wm0uMDEyLTEwLjkwNmM2LjgwNi4wMSAxMi4zMTcgNS41MzUgMTIuMzQ1IDEyLjM3MnY4LjQyNGgtNy4wOHYtNS42YzAtMi45MzItMi4zNjEtNS4zMDQtNS4yNzctNS4zMDRoLS40NTF2LTkuODkyaC40NjNaIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4K")}
+ .tl .word,#panel header .word{display:inline-flex;align-items:center}
+ .tl .word::after,#panel header .word::after{content:"";pointer-events:none;height:23px;width:51px;padding-left:16px;margin-left:13px;border-left:1px solid #ffffff52;background:var(--tnf) content-box center/contain no-repeat}
+ @media(max-width:600px){.tl .word::after,#panel header .word::after{width:44px;height:21px;padding-left:11px;margin-left:8px}}
+</style>
+  <script type="module" crossorigin src="./assets/index-CSSfujcY.js"></script>
+</head>
+<body><canvas tabindex="-1" id="window" aria-label="WITHIN for The North Face. Scroll to travel. Tap objects to discover hidden animations. Space starts the automatic journey. Enter opens the menu."></canvas>
+<section id="threshold" aria-label="The North Face introduction">
+ <header id="masthead">
+   <div class="tnf" role="img" aria-label="The North Face"></div>
+   <h1>WITHIN</h1>
+   <p>Independent Proof of Concept</p>
+ </header>
+ <div id="approach">
+   <p id="actions">
+     <span class="mouse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="6.5"/><path d="M12 6v4"/></svg>Scroll to move</span>
+     <span class="touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M12 20v1"/></svg>Swipe up to move</span>
+     <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.2" stroke-opacity=".9"/></svg><span class="mouse">Click objects to explore</span><span class="touch">Tap objects to explore</span></span>
+   </p>
+   <div id="launch">
+     <div id="loading" role="progressbar" aria-label="Loading WITHIN" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+       <span>Loading<b>0%</b></span><i></i>
+     </div>
+     <button id="begin" type="button" disabled aria-describedby="actions phones">Start exploring<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10h19m-7-7 7 7-7 7"/></svg></button>
+   </div>
+   <p class="listening" id="phones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15v-3.4a9.5 9.5 0 0 1 19 0V15"/><rect x="2.5" y="12" width="5" height="9.5" rx="1.8"/><rect x="16.5" y="12" width="5" height="9.5" rx="1.8"/></svg>Headphones recommended</p>
+ </div>
+</section>
+<img id="arrival" alt="" fetchpriority="high" draggable="false" src="./camp.webp">
+<script>
+ {
+ // This is a still of the actual opening lens, with extra sky and
+ // snow for tall screens. Match positionCamera before WebGL is ready.
+ const campFrame=document.getElementById('arrival')
+ const options=new URLSearchParams(location.search)
+ const meter=document.getElementById('loading')
+ const threshold=document.getElementById('threshold')
+ const shortcut=['chapter','detail','visit','view'].some(key=>options.has(key))
+ if(shortcut)campFrame.remove()
+ if(options.has('view'))threshold.remove()
+ else{
+   const direct=shortcut||options.has('auto')||options.get('intro')==='0'
+   if(direct)threshold.classList.add('direct')
+   else document.body.dataset.intro='1'
+   // The standalone file unpacks its assets before the module can start.
+   // Reserve the second half for decoding the scene and drawing it.
+   const packed=document.documentElement.hasAttribute('data-offline')
+   const label=meter.querySelector('b'),canvas=document.getElementById('window')
+   canvas.setAttribute('aria-busy','true')
+   let shown=0
+   window.withinLoading=(part,unpacking=false)=>{
+     const fraction=packed?((unpacking?0:1)+part)/2:part
+     const next=Math.min(100,Math.floor(fraction*100))
+     if(next<=shown)return
+     shown=next
+     meter.setAttribute('aria-valuenow',String(shown))
+     meter.style.setProperty('--loaded',String(shown/100))
+     label.textContent=shown+'%'
+     if(shown===100){
+       canvas.removeAttribute('aria-busy')
+       delete window.withinLoading
+       if(document.body.dataset.intro)document.getElementById('begin').disabled=false
+       setTimeout(()=>{meter.remove();if(threshold.classList.contains('direct'))threshold.remove()},350)
+     }
+   }
+   const signal=new AbortController(),opening=[]
+   const fit=()=>{
+     const height=innerHeight||1
+     const lens=Math.max(1,Math.min(1.71,(1.46*height/innerWidth)**.54))
+     const size=Math.max(height*1.71/lens,innerWidth*9/16)
+     campFrame.style.height=size+'px'
+     campFrame.style.width=size*16/9+'px'
+   }
+   if(campFrame.isConnected){
+     fit()
+     window.addEventListener('resize',fit,{signal:signal.signal})
+   }
+   // Keep the visitor's first swipe or tap while the offline file parses.
+   const remember=e=>{
+     if(e.target instanceof Node&&threshold.contains(e.target))return
+     if(e.type==='wheel'&&(e.ctrlKey||!e.deltaY))return
+     if(e.type==='keydown'&&(e.metaKey||e.ctrlKey||e.altKey||![' ','Enter','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)))return
+     if(e.type==='pointermove'&&!e.buttons&&e.pointerType!=='touch')return
+     if(opening.length<96)opening.push(e)
+   }
+   for(const key of ['wheel','keydown','pointerdown','pointermove','pointerup','pointercancel']){
+     window.addEventListener(key,remember,{signal:signal.signal,passive:true})
+   }
+   window.withinOpening=()=>{signal.abort();delete window.withinOpening;return opening}
+ }
+ if(location.protocol==='file:'&&!document.documentElement.hasAttribute('data-offline')){
+   document.body.innerHTML='<main style="font:16px/1.7 system-ui;max-width:500px;margin:24vh auto;padding:2rem"><h1>WITHIN</h1>Open Start WITHIN in the project folder. It starts a local server so the browser can read the 3D files.</main>'
+ }
+ }
+</script></body>
+</html>

@@ -1,0 +1,120 @@
+WITHIN  /  The North Face
+An independent concept, unaffiliated with The North Face. The name and
+Half Dome mark belong to The North Face. The jacket and its microscopic
+world are artistic interpretations. The material is shown at imagined
+scales and does not describe a specific product's construction.
+
+The full reading follows the creative director's script across 18 scenes.
+Preston Hartley is a synthetic voice, generated with Eleven v4 via Magnific.
+The sound design combines a synthesised score with thirteen generated effects.
+The voice and effects are packaged locally for offline playback.
+
+Manifesto, Preston Hartley
+https://www.magnific.com/app/creation/SyH52byUb8
+Original water lines, Preston Hartley
+https://www.magnific.com/app/creation/iGl1yq13uK
+Shell fabric
+https://www.magnific.com/app/creation/nVyLxVnYQD
+City at sunset
+https://www.magnific.com/app/creation/Bhz9P5BoQR
+Pencil and paper
+https://www.magnific.com/app/creation/mE0RiU0hJQ
+Surf
+https://www.magnific.com/app/creation/cp9gUbB0eP
+Below the surface
+https://www.magnific.com/app/creation/huTZANsvqL
+Forest canopy
+https://www.magnific.com/app/creation/w4bvfuK7EI
+Alpine wind
+https://www.magnific.com/app/creation/lJQImbhgv9
+Whale surfacing
+https://www.magnific.com/app/creation/UPqhf8Uwny
+Boots on snow
+https://www.magnific.com/app/creation/w4bvCqr7EI
+Wood fire
+https://www.magnific.com/app/creation/BhnhPGpoQR
+Snowmelt rapids
+https://www.magnific.com/app/creation/s7Q7BpGl8e
+Breath inside the hood
+https://www.magnific.com/app/creation/cpNpss30eP
+Ice breaking under load
+https://www.magnific.com/app/creation/xSCSe8IjfW
+
+Source artwork
+
+The skin material uses a licensed scan. Other source assets in the
+following section use CC0 1.0 unless noted.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The climber
+Human Base Meshes v1.4.1 by Blender Studio and contributors
+https://www.blender.org/download/demo-files/
+https://projects.blender.org/blender/blender/commit/4c4293010c2e21122b54681cd22556b727efbb11
+The climber's head, ears and neck use part of the realistic male model.
+WITHIN adds eyes, hair, clothing, gesture rigs and lighting.
+
+Skin material (CC BY 3.0)
+Infinite, 3D Head Scan by Lee Perry-Smith, from www.triplegangers.com.
+Converted by Morgan McGuire and Guedis Cardenas. The Unity version was
+prepared by Keijiro Takahashi. WITHIN maps the diffuse and bump textures
+onto a different head, adjusts colour and adds its own surface shading.
+https://github.com/keijiro/InfiniteScan
+https://github.com/keijiro/InfiniteScan/blob/master/Assets/InfiniteScan/License.txt
+https://creativecommons.org/licenses/by/3.0/
+
+The living reef
+Sea Turtle v1 by Tevy
+https://tevy.dev/models/sea-turtle
+The original surface, textures, ten-joint skeleton, swimming and gliding
+clips were adapted for this reef. The eyes, beak, shell weathering,
+barnacles and route through the schools are specific to WITHIN.
+
+The forest
+Deer Female by CDmir, with TinyWorlds
+https://opengameart.org/content/deer-female
+The pair share an adapted control mesh and two diffuse textures.
+WITHIN adds anatomy, eyes, fur, the fawn’s markings, a new skeleton
+and terrain-aware movement.
+
+The apartment
+Camera 01 by Rajil Jose Macatangay
+https://polyhaven.com/a/Camera_01
+Wood Floor by Dimitrios Savva
+https://polyhaven.com/a/wood_floor
+Wood Table Worn by Dimitrios Savva and Rico Cilliers
+https://polyhaven.com/a/wood_table_worn
+Damaged Plaster by Amal Kumar
+https://polyhaven.com/a/damaged_plaster
+Rough Linen by colormass and Rico Cilliers
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/license
+WITHIN repacks the surface maps, places the camera and its strap on the
+table and bakes the reflected light and shadows into the room.
+
+The leaf
+Green Leaf 06 by cgbookcase
+https://www.cgbookcase.com/textures/green-leaf-06
+The straightened front scan provides colour and relief for an original
+curved leaf. Its veins, hairs, insect and water lenses are modelled in 3D.
+
+The summit
+Rock Boulder Cracked from Poly Haven
+Dimitrios Savva, photography. Dario Barresi, processing.
+https://polyhaven.com/a/rock_boulder_cracked
+Leather Red 02, Poly Haven. Surface normals, occlusion and roughness.
+https://polyhaven.com/a/leather_red_02
+Snow 02 by Rob Tuytel, Poly Haven
+https://polyhaven.com/a/snow_02
+https://polyhaven.com/license
+
+Patagonian terrain
+The distant ridges use elevation data from Mapzen Terrain Tiles on AWS.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and
+Atmospheric Administration. The spires, ice and foreground were modelled for
+this experience. The camp is fictional.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+The photographs and jacket drawings in the apartment were made for WITHIN.
+See THREE-LICENSE.txt for the browser renderer's MIT notice.
