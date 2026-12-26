@@ -5,13 +5,13 @@ world are artistic interpretations. The material is shown at imagined
 scales and does not describe a specific product's construction.
 
 The full reading follows the creative director's script across 18 scenes.
-Preston Hartley is a synthetic voice, generated with Eleven v4 via Magnific.
+The narration uses a synthetic voice generated with Eleven v4 via Magnific.
 The sound design combines a synthesised score with thirteen generated effects.
 The voice and effects are packaged locally for offline playback.
 
-Manifesto, Preston Hartley
+Manifesto
 https://www.magnific.com/app/creation/SyH52byUb8
-Original water lines, Preston Hartley
+Original water lines
 https://www.magnific.com/app/creation/iGl1yq13uK
 Shell fabric
 https://www.magnific.com/app/creation/nVyLxVnYQD
